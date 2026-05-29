@@ -251,26 +251,53 @@
 </div>
 
 <div id="admin-overlay" style="display:none;position:absolute;top:0;left:0;width:100%;min-height:100vh;background:var(--bg);z-index:200;padding:0 0 4rem;">
+
+  <div id="admin-login" style="max-width:400px;margin:0 auto;padding:5rem 1.5rem 0;">
+    <div style="background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-lg);padding:2.2rem 2rem;text-align:center;">
+      <div style="width:56px;height:56px;border-radius:14px;background:var(--blue-50);display:flex;align-items:center;justify-content:center;margin:0 auto 1.2rem;">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      </div>
+      <h2 style="font-family:'Fraunces',serif;font-weight:500;font-size:22px;color:var(--navy);margin-bottom:6px;">Admin access</h2>
+      <p style="font-size:13.5px;color:var(--muted);margin-bottom:1.5rem;">Enter the password to view feedback results</p>
+      <input type="password" id="admin-pw" placeholder="Password" style="width:100%;font-family:inherit;font-size:15px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fbfcfe;margin-bottom:10px;text-align:center;" />
+      <p id="admin-pw-err" style="font-size:13px;color:var(--red);font-weight:500;height:18px;margin-bottom:8px;"></p>
+      <button type="button" id="admin-login-btn" class="submit-btn" style="width:100%;padding:13px;font-size:15px;">Enter dashboard</button>
+      <p style="margin-top:1rem;"><a id="admin-cancel" href="#" style="font-size:13px;color:var(--muted);text-decoration:none;">← Back to survey</a></p>
+    </div>
+  </div>
+
+  <div id="admin-panel" style="display:none;">
   <div class="wrap" style="padding-top:1.5rem;">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem;gap:1rem;flex-wrap:wrap;">
-      <div>
-        <h2 style="font-family:'Fraunces',serif;font-weight:500;font-size:24px;color:var(--navy);">Admin dashboard</h2>
-        <p style="font-size:13px;color:var(--muted);">WW KAM Special Guest Meeting · feedback responses</p>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.4rem;gap:1rem;flex-wrap:wrap;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <img id="admin-logo" alt="Herbalife" style="height:30px;width:auto;" />
+        <div>
+          <h2 style="font-family:'Fraunces',serif;font-weight:500;font-size:23px;color:var(--navy);line-height:1.1;">Feedback dashboard</h2>
+          <p style="font-size:13px;color:var(--muted);">WW KAM Special Guest Meeting · Agustín Caso Jacobs</p>
+        </div>
       </div>
       <button type="button" id="admin-close" style="font-family:inherit;font-size:14px;font-weight:500;background:transparent;border:1.5px solid var(--line);border-radius:10px;padding:9px 16px;cursor:pointer;color:var(--ink);">Close</button>
     </div>
-    <div id="admin-stats" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:1.4rem;"></div>
-    <div style="display:flex;gap:9px;margin-bottom:1rem;flex-wrap:wrap;">
-      <button type="button" id="copy-csv" class="submit-btn" style="width:auto;flex:1;min-width:150px;padding:12px;font-size:14px;">Copy CSV</button>
-      <button type="button" id="copy-json" class="submit-btn" style="width:auto;flex:1;min-width:150px;padding:12px;font-size:14px;background:var(--card);color:var(--blue-dark);border:1.5px solid var(--blue);">Copy JSON</button>
-      <button type="button" id="refresh-data" style="width:auto;flex:0 0 auto;padding:12px 16px;font-size:14px;font-family:inherit;font-weight:500;background:transparent;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;color:var(--ink);">Refresh</button>
+
+    <div id="admin-stats" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:1.4rem;"></div>
+
+    <div style="display:flex;gap:9px;margin-bottom:1.4rem;flex-wrap:wrap;">
+      <button type="button" id="download-csv" class="submit-btn" style="width:auto;flex:1;min-width:140px;padding:11px;font-size:14px;">Download CSV</button>
+      <button type="button" id="copy-table" class="submit-btn" style="width:auto;flex:1;min-width:140px;padding:11px;font-size:14px;background:var(--card);color:var(--blue-dark);border:1.5px solid var(--blue);">Copy table</button>
+      <button type="button" id="refresh-data" style="width:auto;flex:0 0 auto;padding:11px 16px;font-size:14px;font-family:inherit;font-weight:500;background:transparent;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;color:var(--ink);">↻ Refresh</button>
     </div>
-    <p id="copy-msg" style="font-size:13px;color:var(--green);font-weight:500;height:18px;margin-bottom:.6rem;"></p>
+    <p id="copy-msg" style="font-size:13px;color:var(--green);font-weight:500;height:18px;margin-bottom:.4rem;"></p>
+
+    <div id="admin-charts" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-bottom:1.6rem;"></div>
+
+    <h3 style="font-size:15px;font-weight:500;color:var(--navy);margin-bottom:.7rem;">All responses</h3>
     <div style="overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);">
       <table id="admin-table" style="width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;"></table>
     </div>
     <p id="admin-empty" style="text-align:center;color:var(--muted);padding:2.5rem 1rem;font-size:14px;">No responses yet. Submit the survey to see data here.</p>
   </div>
+  </div>
+</div>
 
 <script>
 const T = {
@@ -737,12 +764,103 @@ function allColumns(){
   return cols;
 }
 
+const COL_LABELS = {
+  timestamp:"Date", language:"Lang", overall_satisfaction:"Overall",
+  "aspect_Content value":"Content", "aspect_Duration":"Duration",
+  "aspect_Presentation quality":"Presentation", "aspect_Audio/Visual quality":"A/V",
+  "aspect_Translation":"Translation", "aspect_Speaker (Agustín Caso Jacobs)":"Speaker",
+  speaker_relevant:"Relevant", speaker_takeaway:"Takeaway", invite_again:"Invite again",
+  nps:"NPS", region:"Region", liked_best:"Liked best", next_topic:"Next topic"
+};
+function colLabel(c){ return COL_LABELS[c] || c.replace(/_/g,' ').replace(/^aspect /,''); }
+
+function tallyField(field, order){
+  const counts={};
+  RESPONSES.forEach(r=>{ const v=r[field]; if(v!==undefined&&v!==null&&v!==''){ counts[v]=(counts[v]||0)+1; } });
+  let labels = order? order.filter(o=>counts[o]) : Object.keys(counts);
+  return { labels, data: labels.map(l=>counts[l]||0) };
+}
+
+function donutSVG(labels, data, colors){
+  const total = data.reduce((a,b)=>a+b,0) || 1;
+  const cx=70, cy=70, r=52, sw=22;
+  const circ = 2*Math.PI*r;
+  let offset=0;
+  let segs="";
+  data.forEach((v,i)=>{
+    const frac=v/total;
+    const len=frac*circ;
+    segs += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${colors[i%colors.length]}" stroke-width="${sw}" stroke-dasharray="${len.toFixed(2)} ${(circ-len).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 ${cx} ${cy})"></circle>`;
+    offset += len;
+  });
+  let legend="";
+  labels.forEach((l,i)=>{
+    const pct=Math.round((data[i]/total)*100);
+    legend += `<div style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--ink);margin-bottom:3px;"><span style="width:10px;height:10px;border-radius:2px;background:${colors[i%colors.length]};flex:none;"></span><span style="flex:1;">${l}</span><span style="font-weight:500;color:var(--muted);">${data[i]} · ${pct}%</span></div>`;
+  });
+  return `<div style="display:flex;gap:14px;align-items:center;flex:1;min-height:0;">
+    <svg width="140" height="140" viewBox="0 0 140 140" style="flex:none;">${segs}<text x="70" y="66" text-anchor="middle" font-size="22" font-weight="500" fill="#13301c">${total}</text><text x="70" y="84" text-anchor="middle" font-size="10" fill="#5c7a64">total</text></svg>
+    <div style="flex:1;min-width:0;">${legend}</div>
+  </div>`;
+}
+
+function barSVG(labels, data, colors){
+  const max = Math.max(...data, 1);
+  const bw=Math.max(18, Math.min(46, Math.floor(360/labels.length)));
+  const gap=8, h=150, pad=24;
+  const w = labels.length*(bw+gap)+pad;
+  let bars="";
+  labels.forEach((l,i)=>{
+    const bh = Math.round((data[i]/max)*(h-30));
+    const x = pad/2 + i*(bw+gap);
+    const y = h-20-bh;
+    const col = Array.isArray(colors)? colors[i%colors.length] : colors;
+    bars += `<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="4" fill="${col}"></rect>`;
+    if(data[i]>0) bars += `<text x="${x+bw/2}" y="${y-4}" text-anchor="middle" font-size="11" font-weight="500" fill="#13301c">${data[i]}</text>`;
+    bars += `<text x="${x+bw/2}" y="${h-6}" text-anchor="middle" font-size="9.5" fill="#5c7a64">${String(l).length>8?String(l).slice(0,7)+'…':l}</text>`;
+  });
+  return `<div style="overflow-x:auto;flex:1;display:flex;align-items:flex-end;"><svg width="${Math.max(w,260)}" height="${h}" viewBox="0 0 ${Math.max(w,260)} ${h}" style="min-width:100%;">${bars}</svg></div>`;
+}
+
+function chartCard(title, inner){
+  return `<div style="background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1.1rem;display:flex;flex-direction:column;min-height:200px;">
+    <div style="font-size:13px;font-weight:500;color:var(--navy);margin-bottom:.8rem;">${title}</div>${inner}</div>`;
+}
+
+function renderCharts(){
+  const wrap=document.getElementById('admin-charts');
+  wrap.innerHTML='';
+  const SAT_ORDER=["Very satisfied","Somewhat satisfied","Neutral","Somewhat dissatisfied","Very dissatisfied"];
+  const SAT_COLORS=["#1f8a44","#639922","#888780","#c47b0a","#c0392b"];
+  const AGREE_ORDER=["Strongly agree","Agree","Neutral","Disagree","Strongly disagree"];
+  const YESNO_ORDER=["Yes, definitely","Probably yes","Not sure","Probably not","No"];
+  const CAT_COLORS=['#1763c9','#1f8a44','#c47b0a','#7F77DD','#D4537E','#1D9E75','#888780','#E24B4A'];
+
+  let html="";
+  const donut=(title,field,order)=>{ const t=tallyField(field,order); if(t.labels.length) html+=chartCard(title, donutSVG(t.labels,t.data,SAT_COLORS)); };
+
+  donut('Overall satisfaction','overall_satisfaction',SAT_ORDER);
+  donut('Invite external speakers again?','invite_again',YESNO_ORDER);
+
+  const npsT=tallyField('nps',["0","1","2","3","4","5","6","7","8","9","10"]);
+  if(npsT.labels.length){ const cols=npsT.labels.map(l=>Number(l)>=9?'#1f8a44':Number(l)<=6?'#c0392b':'#c47b0a'); html+=chartCard('NPS distribution (0–10)', barSVG(npsT.labels,npsT.data,cols)); }
+
+  const regT=tallyField('region',null);
+  if(regT.labels.length) html+=chartCard('Responses by region', barSVG(regT.labels,regT.data,CAT_COLORS));
+
+  donut('Content relevant to my role','speaker_relevant',AGREE_ORDER);
+  donut('Applicable ideas to take away','speaker_takeaway',AGREE_ORDER);
+
+  wrap.innerHTML=html;
+}
+
 function renderDashboard(){
   const empty=document.getElementById('admin-empty');
   const table=document.getElementById('admin-table');
   const stats=document.getElementById('admin-stats');
   empty.textContent = (lang==='es')?'Cargando respuestas…':(lang==='zh'?'正在加载回复…':'Loading responses…');
   empty.style.display='block'; table.innerHTML=''; stats.innerHTML='';
+  document.getElementById('admin-charts').innerHTML='';
   loadFromCloud().then(()=> drawDashboard());
 }
 
@@ -752,28 +870,41 @@ function drawDashboard(){
   const stats=document.getElementById('admin-stats');
   if(RESPONSES.length===0){
     empty.textContent = (lang==='es')?'Aún no hay respuestas. Envía la encuesta para ver datos aquí.':(lang==='zh'?'暂无回复。提交问卷后将在此显示数据。':'No responses yet. Submit the survey to see data here.');
-    empty.style.display='block'; table.innerHTML=''; stats.innerHTML=''; return;
+    empty.style.display='block'; table.innerHTML=''; stats.innerHTML=''; document.getElementById('admin-charts').innerHTML=''; return;
   }
   empty.style.display='none';
   const n=RESPONSES.length;
   const nps=RESPONSES.map(r=>Number(r.nps)).filter(v=>!isNaN(v));
-  const prom=nps.filter(v=>v>=9).length, det=nps.filter(v=>v<=6).length;
+  const prom=nps.filter(v=>v>=9).length, det=nps.filter(v=>v<=6).length, pas=nps.length-prom-det;
   const npsScore = nps.length? Math.round(((prom-det)/nps.length)*100) : 0;
   const avgNps = nps.length? (nps.reduce((a,b)=>a+b,0)/nps.length).toFixed(1) : "–";
-  stats.innerHTML = `
-    <div style="background:var(--card);border:1px solid var(--line);border-radius:var(--border-radius-md);padding:1rem;"><div style="font-size:12px;color:var(--muted);">Responses</div><div style="font-size:24px;font-weight:500;color:var(--navy);">${n}</div></div>
-    <div style="background:var(--card);border:1px solid var(--line);border-radius:var(--border-radius-md);padding:1rem;"><div style="font-size:12px;color:var(--muted);">NPS score</div><div style="font-size:24px;font-weight:500;color:var(--navy);">${npsScore}</div></div>
-    <div style="background:var(--card);border:1px solid var(--line);border-radius:var(--border-radius-md);padding:1rem;"><div style="font-size:12px;color:var(--muted);">Avg NPS</div><div style="font-size:24px;font-weight:500;color:var(--navy);">${avgNps}</div></div>
-    <div style="background:var(--card);border:1px solid var(--line);border-radius:var(--border-radius-md);padding:1rem;"><div style="font-size:12px;color:var(--muted);">Promoters</div><div style="font-size:24px;font-weight:500;color:var(--green);">${prom}</div></div>`;
+  const SAT_POS=["Very satisfied","Somewhat satisfied"];
+  const satCount=RESPONSES.filter(r=>SAT_POS.includes(r.overall_satisfaction)).length;
+  const satPct = n? Math.round((satCount/n)*100) : 0;
+  const inviteYes=RESPONSES.filter(r=>["Yes, definitely","Probably yes"].includes(r.invite_again)).length;
+  const invitePct = n? Math.round((inviteYes/n)*100) : 0;
+
+  const card=(label,val,color)=>`<div style="background:var(--card);border:1px solid var(--line);border-radius:var(--border-radius-md);padding:1rem;"><div style="font-size:12px;color:var(--muted);">${label}</div><div style="font-size:24px;font-weight:500;color:${color||'var(--navy)'};">${val}</div></div>`;
+  stats.innerHTML = card('Responses',n) + card('Satisfied',satPct+'%','var(--green)') + card('Invite again',invitePct+'%','var(--green)') + card('NPS score',npsScore) + card('Avg NPS',avgNps) + card('Promoters',prom,'var(--green)');
+
+  renderCharts();
 
   const cols=allColumns();
   let head="<thead><tr>";
-  cols.forEach(c=> head+=`<th style="text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);font-weight:500;color:var(--muted);position:sticky;top:0;background:var(--card);">${c}</th>`);
+  cols.forEach((c,i)=> head+=`<th style="text-align:left;padding:10px 12px;border-bottom:2px solid var(--line);font-weight:500;color:var(--navy);position:sticky;top:0;background:var(--card);${i===0?'':''}">${colLabel(c)}</th>`);
   head+="</tr></thead>";
   let body="<tbody>";
-  RESPONSES.forEach(r=>{
-    body+="<tr>";
-    cols.forEach(c=>{ let v=r[c]; if(v===undefined||v===null)v=""; body+=`<td style="padding:8px 11px;border-bottom:1px solid var(--line);color:var(--ink);">${String(v).replace(/</g,'&lt;')}</td>`; });
+  RESPONSES.forEach((r,ri)=>{
+    const bg = ri%2? 'background:#fafbfa;' : '';
+    body+=`<tr style="${bg}">`;
+    cols.forEach(c=>{
+      let v=r[c]; if(v===undefined||v===null)v="";
+      v=String(v);
+      if(c==='timestamp'&&v){ try{ v=new Date(v).toLocaleString(); }catch(e){} }
+      let cell=v.replace(/</g,'&lt;');
+      if(c==='nps'&&v!==''){ const num=Number(v); const col=num>=9?'#1f8a44':num<=6?'#c0392b':'#c47b0a'; cell=`<span style="display:inline-block;min-width:22px;text-align:center;font-weight:500;color:${col};">${v}</span>`; }
+      body+=`<td style="padding:9px 12px;border-bottom:1px solid var(--line);color:var(--ink);max-width:200px;overflow:hidden;text-overflow:ellipsis;">${cell}</td>`;
+    });
     body+="</tr>";
   });
   body+="</tbody>";
@@ -783,9 +914,29 @@ function drawDashboard(){
 function toCSV(){
   const cols=allColumns();
   const esc=v=>{ if(v===undefined||v===null)v=""; v=String(v); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; };
-  let out=cols.map(esc).join(",")+"\n";
+  let out=cols.map(c=>esc(colLabel(c))).join(",")+"\n";
   RESPONSES.forEach(r=> out+=cols.map(c=>esc(r[c])).join(",")+"\n");
   return out;
+}
+
+function toTSV(){
+  const cols=allColumns();
+  const esc=v=>{ if(v===undefined||v===null)v=""; return String(v).replace(/\t/g,' ').replace(/\n/g,' '); };
+  let out=cols.map(c=>esc(colLabel(c))).join("\t")+"\n";
+  RESPONSES.forEach(r=> out+=cols.map(c=>esc(r[c])).join("\t")+"\n");
+  return out;
+}
+
+function downloadCSV(){
+  const csv="\ufeff"+toCSV();
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  const date=new Date().toISOString().slice(0,10);
+  a.href=url; a.download='kam-feedback-'+date+'.csv';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  const m=document.getElementById('copy-msg'); m.textContent='CSV downloaded'; setTimeout(()=>m.textContent="",2500);
 }
 
 function copyText(txt,msg){
@@ -796,7 +947,27 @@ function copyText(txt,msg){
   function fallback(){ const ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} document.body.removeChild(ta); done(); }
 }
 
-function openAdmin(){ renderDashboard(); document.getElementById('admin-overlay').style.display='block'; window.scrollTo(0,0); }
+function openAdmin(){
+  document.getElementById('admin-overlay').style.display='block';
+  document.getElementById('admin-login').style.display='block';
+  document.getElementById('admin-panel').style.display='none';
+  document.getElementById('admin-pw').value='';
+  document.getElementById('admin-pw-err').textContent='';
+  window.scrollTo(0,0);
+  setTimeout(()=>{ document.getElementById('admin-pw').focus(); }, 100);
+}
+function enterDashboard(){
+  document.getElementById('admin-login').style.display='none';
+  document.getElementById('admin-panel').style.display='block';
+  const lg=document.getElementById('admin-logo'); if(lg) lg.src=document.getElementById('logo').src;
+  window.scrollTo(0,0);
+  renderDashboard();
+}
+function tryLogin(){
+  const pw=document.getElementById('admin-pw').value;
+  if(pw==='Herbalife123'){ enterDashboard(); }
+  else { document.getElementById('admin-pw-err').textContent='Incorrect password. Try again.'; document.getElementById('admin-pw').value=''; }
+}
 function closeAdmin(){ document.getElementById('admin-overlay').style.display='none'; }
 
 (function init(){
@@ -813,14 +984,14 @@ function closeAdmin(){ document.getElementById('admin-overlay').style.display='n
 
   document.getElementById('admin-link').addEventListener('click',e=>{
     e.preventDefault();
-    const pw = prompt('Enter admin password:');
-    if(pw===null) return;
-    if(pw==='Herbalife123'){ openAdmin(); }
-    else { alert('Incorrect password.'); }
+    openAdmin();
   });
+  document.getElementById('admin-login-btn').addEventListener('click',tryLogin);
+  document.getElementById('admin-pw').addEventListener('keydown',e=>{ if(e.key==='Enter') tryLogin(); });
+  document.getElementById('admin-cancel').addEventListener('click',e=>{ e.preventDefault(); closeAdmin(); });
   document.getElementById('admin-close').addEventListener('click',closeAdmin);
-  document.getElementById('copy-csv').addEventListener('click',()=> copyText(toCSV(),'CSV copied to clipboard'));
-  document.getElementById('copy-json').addEventListener('click',()=> copyText(JSON.stringify(RESPONSES,null,2),'JSON copied to clipboard'));
+  document.getElementById('download-csv').addEventListener('click',downloadCSV);
+  document.getElementById('copy-table').addEventListener('click',()=> copyText(toTSV(),'Table copied — paste into Excel or Sheets'));
   document.getElementById('refresh-data').addEventListener('click',()=>{
     renderDashboard();
   });
